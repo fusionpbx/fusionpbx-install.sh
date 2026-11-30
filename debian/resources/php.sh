@@ -163,6 +163,14 @@ if [ ."$php_version" = ."8.4" ]; then
 	apt-get install -y --no-install-recommends php8.4 php8.4-common php8.4-cli php8.4-dev php8.4-fpm php8.4-pgsql php8.4-sqlite3 php8.4-odbc php8.4-curl php8.4-xml php8.4-gd php8.4-mbstring php8.4-ldap php8.4-inotify php8.4-snmp
 	apt-get install -y --no-install-recommends php8.4-imap
 fi
+if [ ."$php_version" = ."8.5" ]; then
+	apt-get install -y --no-install-recommends php8.5 php8.5-common php8.5-cli php8.5-dev php8.5-fpm php8.5-pgsql php8.5-sqlite3 php8.5-odbc php8.5-curl php8.5-xml php8.5-gd php8.5-mbstring php8.5-ldap php8.5-inotify php8.5-snmp
+	apt-get install -y --no-install-recommends php8.5-imap
+fi
+if [ ."$php_version" = ."8.6" ]; then
+	apt-get install -y --no-install-recommends php8.6 php8.6-common php8.6-cli php8.6-dev php8.6-fpm php8.6-pgsql php8.6-sqlite3 php8.6-odbc php8.6-curl php8.6-xml php8.6-gd php8.6-mbstring php8.6-ldap php8.6-inotify php8.4-snmp
+	apt-get install -y --no-install-recommends php8.6-imap
+fi
 
 #update config if source is being used
 if [ ."$php_version" = ."7.1" ]; then
@@ -197,6 +205,14 @@ if [ ."$php_version" = ."8.4" ]; then
         verbose "version 8.4"
         php_ini_file='/etc/php/8.4/fpm/php.ini'
 fi
+if [ ."$php_version" = ."8.5" ]; then
+        verbose "version 8.5"
+        php_ini_file='/etc/php/8.5/fpm/php.ini'
+fi
+if [ ."$php_version" = ."8.6" ]; then
+        verbose "version 8.6"
+        php_ini_file='/etc/php/8.6/fpm/php.ini'
+fi
 sed 's#post_max_size = .*#post_max_size = 80M#g' -i $php_ini_file
 sed 's#upload_max_filesize = .*#upload_max_filesize = 80M#g' -i $php_ini_file
 sed 's#;max_input_vars = .*#max_input_vars = 8000#g' -i $php_ini_file
@@ -230,11 +246,14 @@ fi
 if [ ."$php_version" = ."8.3" ]; then
         systemctl restart php8.3-fpm
 fi
-if [ ."$php_version" = ."8.3" ]; then
-        systemctl restart php8.3-fpm
-fi
 if [ ."$php_version" = ."8.4" ]; then
         systemctl restart php8.4-fpm
+fi
+if [ ."$php_version" = ."8.5" ]; then
+        systemctl restart php8.5-fpm
+fi
+if [ ."$php_version" = ."8.6" ]; then
+        systemctl restart php8.6-fpm
 fi
 
 #init.d
