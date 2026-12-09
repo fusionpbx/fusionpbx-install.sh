@@ -11,14 +11,13 @@ cd "$(dirname "$0")"
 apt update && apt upgrade -y
 
 # Install dependencies
-apt install -y autoconf automake devscripts g++ git-core libncurses5-dev libtool libtool-bin make libjpeg-dev
-apt install -y pkg-config flac  libgdbm-dev libdb-dev gettext sudo equivs git dpkg-dev libpq-dev
-apt install -y liblua5.2-dev libtiff5-dev libperl-dev libcurl4-openssl-dev libsqlite3-dev
-apt install -y devscripts libspeexdsp-dev libspeex-dev libldns-dev libedit-dev libopus-dev libmemcached-dev
-apt install -y libshout3-dev libmpg123-dev libmp3lame-dev yasm nasm libsndfile1-dev libuv1-dev libvpx-dev
-apt install -y libavformat-dev libswscale-dev libvlc-dev sox libsox-fmt-all libminiupnpc-dev libnatpmp-dev
-apt install -y libtiff5-dev
-apt install -y libpcre3-dev
+apt install -y --ignore-missing autoconf automake devscripts g++ git-core libncurses5-dev libtool libtool-bin make libjpeg-dev
+apt install -y --ignore-missing pkg-config flac  libgdbm-dev libdb-dev gettext sudo equivs git dpkg-dev libpq-dev
+apt install -y --ignore-missing liblua5.2-dev libtiff5-dev libperl-dev libcurl4-openssl-dev libsqlite3-dev
+apt install -y --ignore-missing devscripts libspeexdsp-dev libspeex-dev libldns-dev libedit-dev libopus-dev libmemcached-dev
+apt install -y --ignore-missing libshout3-dev libmpg123-dev libmp3lame-dev yasm nasm libsndfile1-dev libuv1-dev libvpx-dev
+apt install -y --ignore-missing libavformat-dev libswscale-dev libvlc-dev sox libsox-fmt-all libminiupnpc-dev libnatpmp-dev
+apt install -y --ignore-missing libtiff5-dev libpcre3-dev libsrtp2-dev
 
 # Install dependencies that depend on the operating system version
 if [ ."$os_codename" = ."noble" ]; then
